@@ -1,0 +1,86 @@
+{
+  "network": "stellar-testnet",
+  "circle": {
+    "name": "Arisan Orbit RT 05",
+    "members": [
+      "GBOHT5UITVIWWNNEWGR4N54JCVPJ3CIG7N7D6LRX7PCH22ZYOVSYH3IB",
+      "GCARKSSLJAL7IYTNKOAWZ2AU6CH2ZCX7N5MKKG4G3XMYVTG3FLK33ZSE",
+      "GCW6Q6JCIHZQHDINJFQRIJHNOTBJKNCRMA5264AKEEFOWD4UYQRR7G5N"
+    ],
+    "contributionXlm": 10,
+    "lateFeeBps": 100,
+    "round": 2,
+    "totalRounds": 3,
+    "winners": [
+      "GBOHT5UITVIWWNNEWGR4N54JCVPJ3CIG7N7D6LRX7PCH22ZYOVSYH3IB"
+    ],
+    "receipts": [
+      {
+        "index": 0,
+        "type": "contribution",
+        "circle": "Arisan Orbit RT 05",
+        "member": "GBOHT5UITVIWWNNEWGR4N54JCVPJ3CIG7N7D6LRX7PCH22ZYOVSYH3IB",
+        "stroops": 100000000,
+        "txHash": "24d441b7a3c8171ed3368a1e5ecc36666c8bc4a5253750d62b186525daf0cff4",
+        "late": false,
+        "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "5cf8d6a0451043b7c6a80b6121e3ff4c865c34c6e080da3f5d8ffee0a02088f3"
+      },
+      {
+        "index": 1,
+        "type": "contribution",
+        "circle": "Arisan Orbit RT 05",
+        "member": "GCARKSSLJAL7IYTNKOAWZ2AU6CH2ZCX7N5MKKG4G3XMYVTG3FLK33ZSE",
+        "stroops": 100000000,
+        "txHash": "d6f38612b77e1a1a02e7107b14a801dbdeb1cb7b5e28310edaf4f616a2bfe261",
+        "late": false,
+        "prevHash": "5cf8d6a0451043b7c6a80b6121e3ff4c865c34c6e080da3f5d8ffee0a02088f3",
+        "hash": "177acff9ce1646b41db110a2dd68d2bf21f21e03349561b90cc7a06f9a3b4be4"
+      },
+      {
+        "index": 2,
+        "type": "contribution",
+        "circle": "Arisan Orbit RT 05",
+        "member": "GCW6Q6JCIHZQHDINJFQRIJHNOTBJKNCRMA5264AKEEFOWD4UYQRR7G5N",
+        "stroops": 100000000,
+        "txHash": "28a0f8f051f7ed2a57d3f4caceaf5d90ca39ebc662e92b93ca8ea45a6e8785b1",
+        "late": false,
+        "prevHash": "177acff9ce1646b41db110a2dd68d2bf21f21e03349561b90cc7a06f9a3b4be4",
+        "hash": "b1743c2db8a8afe8ae28b733cf6ef75cf0531b856e892ec87502b94de87477a5"
+      },
+      {
+        "index": 3,
+        "type": "payout",
+        "circle": "Arisan Orbit RT 05",
+        "member": "GBOHT5UITVIWWNNEWGR4N54JCVPJ3CIG7N7D6LRX7PCH22ZYOVSYH3IB",
+        "stroops": 300000000,
+        "txHash": "1bedfa65fa679b5e7c07d59dadf273652949b276966aa79a8e6bef3d4afd327e",
+        "late": false,
+        "prevHash": "b1743c2db8a8afe8ae28b733cf6ef75cf0531b856e892ec87502b94de87477a5",
+        "hash": "65ddca11f6f4ede3dd66e0205214d2004aa49d02ee94014df45999e219540bb8"
+      }
+    ]
+  },
+  "memberNames": [
+    "Sari (Banyuwangi)",
+    "Budi (Surabaya)",
+    "Rina (Jakarta)"
+  ],
+  "potAccount": "GC6UZWOWL6NE7VN62BFEHH5KYXGEJCV2Q2LMZDZ67SF6ITKAME7Q2VR7",
+  "contributionTxs": [
+    "24d441b7a3c8171ed3368a1e5ecc36666c8bc4a5253750d62b186525daf0cff4",
+    "d6f38612b77e1a1a02e7107b14a801dbdeb1cb7b5e28310edaf4f616a2bfe261",
+    "28a0f8f051f7ed2a57d3f4caceaf5d90ca39ebc662e92b93ca8ea45a6e8785b1"
+  ],
+  "payoutTx": "1bedfa65fa679b5e7c07d59dadf273652949b276966aa79a8e6bef3d4afd327e",
+  "explorer": {
+    "pot": "https://stellar.expert/explorer/testnet/account/GC6UZWOWL6NE7VN62BFEHH5KYXGEJCV2Q2LMZDZ67SF6ITKAME7Q2VR7",
+    "contributions": [
+      "https://stellar.expert/explorer/testnet/tx/24d441b7a3c8171ed3368a1e5ecc36666c8bc4a5253750d62b186525daf0cff4",
+      "https://stellar.expert/explorer/testnet/tx/d6f38612b77e1a1a02e7107b14a801dbdeb1cb7b5e28310edaf4f616a2bfe261",
+      "https://stellar.expert/explorer/testnet/tx/28a0f8f051f7ed2a57d3f4caceaf5d90ca39ebc662e92b93ca8ea45a6e8785b1"
+    ],
+    "payout": "https://stellar.expert/explorer/testnet/tx/1bedfa65fa679b5e7c07d59dadf273652949b276966aa79a8e6bef3d4afd327e"
+  },
+  "ranAt": "2026-12-24T03:27:54.116Z"
+}

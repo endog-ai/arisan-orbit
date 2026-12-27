@@ -1,0 +1,21 @@
+{
+  "name": "arisan-orbit",
+  "version": "1.0.0",
+  "description": "ArisanOrbit \u2014 rotating savings circles (arisan) with a transparent, verifiable pot on Stellar",
+  "main": "src/arisan.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "demo": "node src/demo.js",
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^13.3.0"
+  },
+  "type": "module"
+}
