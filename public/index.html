@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ArisanOrbit — Rotating Savings on Stellar</title>
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: system-ui, sans-serif; background:#0b1020; color:#e8ecf8; margin:0; padding:2rem 1rem; }
+  main { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 2.2rem; margin-bottom: .25rem; }
+  .sub { color:#9fb0d8; margin-top:0; }
+  .card { background:#141b33; border:1px solid #26315c; border-radius:14px; padding:1.25rem; margin:1rem 0; }
+  code, .mono { font-family: ui-monospace, monospace; font-size:.82rem; word-break: break-all; }
+  a { color:#7dd3fc; }
+  table { width:100%; border-collapse: collapse; }
+  td, th { text-align:left; padding:.45rem .5rem; border-bottom:1px solid #26315c; vertical-align:top; }
+  .badge { display:inline-block; background:#14532d; color:#bbf7d0; border-radius:999px; padding:.1rem .6rem; font-size:.8rem; }
+  .orbit { font-size:1.6rem; }
+</style>
+</head>
+<body>
+<main>
+  <div class="orbit">🪐</div>
+  <h1>ArisanOrbit</h1>
+  <p class="sub">Rotating savings circles (<em>arisan</em>) with a transparent Stellar pot —
+     every contribution and payout is a verifiable on-chain transaction, not a notebook entry.</p>
+  <div id="app" class="card">Loading latest testnet demo…</div>
+  <div class="card">
+    <h2>How it works</h2>
+    <ol>
+      <li>Members join a circle with a fixed contribution (e.g. 10 XLM per round).</li>
+      <li>Each round, everyone pays the pot account on Stellar; the payment carries a
+          <code>MEMO_HASH</code> anchoring the contribution intent.</li>
+      <li>Payments are independently verified through Horizon — wrong amount or double-pay is rejected.</li>
+      <li>When the round is fully paid, the pot pays the rotating winner in full.</li>
+      <li>Every step is appended to a SHA-256 hash-chained receipt log anyone can audit.</li>
+    </ol>
+    <p>Run it yourself: <code>npm install &amp;&amp; npm run demo</code> (Stellar testnet, free XLM).</p>
+  </div>
+</main>
+<script>
+async function main() {
+  const el = document.getElementById('app');
+  let data;
+  try {
+    const res = await fetch('/demo-output.json');
+    if (!res.ok) throw new Error('no demo');
+    data = await res.json();
+  } catch {
+    el.innerHTML = '<strong>No demo output yet.</strong> Run <code>npm run demo</code> first — it executes a full round on Stellar testnet.';
+    return;
+  }
+  const c = data.circle;
+  const rows = c.receipts.map(r => `
+    <tr>
+      <td>${r.type === 'payout' ? '🏆 Payout' : '💸 Contribution'}${r.late ? ' (late)' : ''}</td>
+      <td>${(r.stroops / 1e7).toFixed(2)} XLM</td>
+      <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/${r.txHash}" target="_blank" rel="noopener">${r.txHash.slice(0, 16)}…</a></td>
+    </tr>`).join('');
+  el.innerHTML = `
+    <h2>${c.name} <span class="badge">Stellar testnet · live demo</span></h2>
+    <p>${c.members.length} members · ${c.contributionXlm} XLM per member per round ·
+       round ${Math.min(c.round, c.totalRounds)} of ${c.totalRounds} ·
+       winners so far: ${c.winners.length}</p>
+    <p>Pot account: <a class="mono" href="${data.explorer.pot}" target="_blank" rel="noopener">${data.potAccount}</a></p>
+    <table><tr><th>Event</th><th>Amount</th><th>Transaction (stellar.expert)</th></tr>${rows}</table>
+    <p class="sub">Demo ran at ${data.ranAt}. All amounts are valueless testnet XLM.</p>`;
+}
+main();
+</script>
+</body>
+</html>
